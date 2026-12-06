@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const body = localFont({
+  variable: "--work",
+  src: "../../node_modules/@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2",
+  weight: "100 900",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const display = localFont({
+  variable: "--fraunces",
+  src: [
+    {
+      path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -18,13 +29,23 @@ export const metadata: Metadata = {
     template: "%s | DAN SERVICES",
     default: "DAN SERVICES | Elite Influencer Marketing Agency",
   },
-  description: "DAN SERVICES is an elite, full-service Influencer Marketing Agency specializing in high-converting campaigns across YouTube, Instagram, X (Twitter), and LinkedIn.",
+  description:
+    "DAN SERVICES is an elite, full-service Influencer Marketing Agency specializing in high-converting campaigns across YouTube, Instagram, X (Twitter), and LinkedIn.",
   openGraph: {
-    title: "DAN SERVICES | Engineering Viral Cultural Moments & High-ROI Creator Campaigns",
-    description: "DAN SERVICES is an elite, full-service Influencer Marketing Agency specializing in high-converting campaigns across YouTube, Instagram, X (Twitter), and LinkedIn.",
+    title:
+      "DAN SERVICES | Engineering Viral Cultural Moments & High-ROI Creator Campaigns",
+    description:
+      "DAN SERVICES is an elite, full-service Influencer Marketing Agency specializing in high-converting campaigns across YouTube, Instagram, X (Twitter), and LinkedIn.",
     url: "https://www.danservices.in",
     siteName: "DAN SERVICES",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "DAN SERVICES Logo" }],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "DAN SERVICES Logo",
+      },
+    ],
   },
 };
 
@@ -146,7 +167,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      className={`${body.variable} ${display.variable} h-full antialiased`}
     >
       <head>
         {/* Runs before hydration so extension-injected attributes and script

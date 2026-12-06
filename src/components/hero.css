@@ -1,0 +1,348 @@
+#hero {
+  height: 250svh;
+  background: #121c23;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.landscape,
+.landscape > div,
+.landscape::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.landscape {
+  z-index: -1;
+  background: #111f31;
+}
+.summit {
+  transform-origin: 75% 30%;
+}
+.summit img {
+  animation: settle 2.3s ease-out both;
+  filter: saturate(0.72);
+}
+.landscape .summit {
+  bottom: -9%;
+  top: 0;
+}
+.landscape .high-mist {
+  inset: 46% -7% 7%;
+  opacity: 0.44;
+}
+.high-mist img,
+.veil img {
+  animation: drift 29s ease-in-out infinite alternate;
+}
+.landscape .foothill {
+  inset: 49% -8% -8%;
+  opacity: 0.78;
+}
+.landscape .vapour {
+  top: 42%;
+  bottom: 0;
+}
+.blue-hour {
+  background: linear-gradient(#07162075, #0b2236a8 62%, #102131);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+.landscape .village {
+  inset: 61% -2% auto;
+  height: 54%;
+  opacity: 0;
+}
+.village::after {
+  content: "";
+  position: absolute;
+  inset: 85% 0 -70%;
+  background: linear-gradient(transparent, #081526 17%);
+}
+.unlit {
+  filter: saturate(0) brightness(0.62);
+}
+.lit-windows,
+.lamplight,
+.nightfall {
+  opacity: 0;
+}
+.lamplight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 10% 25% at 57% 64%,
+    #ffa44870,
+    transparent
+  );
+  mix-blend-mode: screen;
+}
+.landscape .veil {
+  inset: 42% -14% -25%;
+  opacity: 0.35;
+  filter: blur(8px);
+}
+.landscape .veil-east {
+  left: 21%;
+  right: -38%;
+  translate: 0 7%;
+}
+.veil-east img {
+  scale: -1 1;
+  animation-direction: alternate-reverse;
+  animation-duration: 24s;
+}
+.landscape .veil-west {
+  right: 18%;
+  left: -34%;
+}
+.landscape .spruces {
+  inset: 86% -1% auto;
+  height: 55%;
+  filter: saturate(0.4) brightness(0.7);
+  mask-image: linear-gradient(transparent, #000 9%);
+}
+.nightfall {
+  background: linear-gradient(transparent 59%, #15222e94 75%, var(--night) 99%);
+}
+.landscape::after {
+  content: "";
+  background:
+    linear-gradient(to top, #0c1925ed, transparent 36%),
+    radial-gradient(ellipse 46% 25% at 11% 89%, #081624b0, transparent),
+    radial-gradient(ellipse 65% 72% at 0 43%, #1424385c, transparent 85%),
+    linear-gradient(#08131f55, transparent 29%);
+  box-shadow: inset 0 0 10vw #0e1a271c;
+}
+.landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' d='M0 0h150v150H0z'/%3E%3C/svg%3E")
+    repeat;
+  background-size: 150px;
+  opacity: 0.05;
+  mix-blend-mode: soft-light;
+}
+.landscape .nightfall {
+  z-index: 2;
+}
+.opening-title,
+.opening-copy,
+.opening-meta,
+.night-caption {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+}
+.opening-title {
+  top: max(102px, 14%);
+  text-shadow: 0 2px 24px #14253935;
+}
+.opening-title p {
+  margin-bottom: clamp(20px, 3vh, 32px);
+  animation: fade-in 1.2s both;
+}
+.opening-title p span {
+  margin: 0 0.9em;
+  color: #ffbd92;
+}
+.opening-title h1 {
+  font-size: clamp(62px, min(7.6vw, 12.8vh), 154px);
+  line-height: 0.95;
+  letter-spacing: -0.036em;
+  word-spacing: 0.035em;
+}
+.opening-title .mask > * {
+  animation: lift 1.3s var(--ease) both;
+}
+.opening-title .mask:last-child {
+  margin-left: 5.1vw;
+}
+.opening-title .mask em {
+  animation-delay: 0.12s;
+}
+.opening-copy {
+  bottom: 10%;
+  font-size: clamp(16px, 1.18vw, 19px);
+  max-width: 26em;
+  text-wrap: pretty;
+  line-height: 1.55;
+  text-shadow: 0 1px 7px #111c28;
+}
+.opening-copy > div,
+.opening-meta > * {
+  animation: fade-in 0.86s 0.45s both;
+}
+.opening-copy .text-link {
+  margin-top: 1.45rem;
+}
+.opening-meta {
+  display: flex;
+  bottom: 2.9%;
+  align-items: end;
+  justify-content: space-between;
+}
+.opening-meta > div {
+  display: flex;
+  gap: 2.2vw;
+}
+.descend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.descend::after {
+  content: "";
+  height: 46px;
+  width: 1px;
+  background: linear-gradient(transparent, white);
+  animation: pulse 2.6s infinite;
+}
+.night-caption {
+  bottom: 16%;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(35px);
+  text-shadow: 0 1px 12px #101b27;
+}
+.night-caption .eyebrow {
+  color: var(--peach);
+  margin-bottom: 1rem;
+}
+.night-caption > p:last-child {
+  font: 350 clamp(30px, 2.8vw, 54px)/1.1 var(--serif);
+  letter-spacing: -0.04em;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.04) translateY(1%);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, 0, 0);
+  }
+  to {
+    transform: translate3d(4%, 2%, 0);
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .landscape .summit {
+    inset: 12% 0 0;
+    mask-image: linear-gradient(transparent, #000 14%);
+  }
+  .summit img {
+    object-fit: cover;
+    object-position: 80% center;
+  }
+  .opening-title h1 {
+    font-size: 9.4vw;
+  }
+  .landscape .village {
+    left: -26%;
+    right: -18%;
+    height: 48%;
+    top: 68%;
+  }
+  .landscape .foothill {
+    inset: 48% -32% 3%;
+  }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .opening-title {
+    top: 13%;
+  }
+  .opening-title h1 {
+    font-size: 12vw;
+    line-height: 1;
+  }
+  .opening-title .mask:last-child {
+    margin-left: 0;
+  }
+  .opening-title p {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+  .landscape .summit {
+    inset: 23% 0 9%;
+  }
+  .summit img {
+    object-position: 82% center;
+  }
+  .landscape .high-mist {
+    inset: 52% -40% 5%;
+  }
+  .landscape .foothill {
+    inset: 55% -52% 7% -21%;
+  }
+  .landscape .village {
+    left: -74%;
+    right: -42%;
+    height: 40%;
+    top: 66%;
+  }
+  .landscape .spruces {
+    height: 42%;
+    left: -2%;
+    right: -2%;
+  }
+  .opening-copy {
+    bottom: 10%;
+    font-size: 15px;
+  }
+  .opening-copy .text-link {
+    margin-top: 0.9rem;
+  }
+  .opening-meta.micro {
+    font-size: 9px;
+    letter-spacing: 0.11em;
+  }
+  .opening-meta > div {
+    gap: 3vw;
+  }
+  .descend {
+    font-size: 0;
+  }
+  .descend::after {
+    height: 32px;
+  }
+  .night-caption {
+    bottom: 13%;
+  }
+  .night-caption > p:last-child {
+    font-size: 7.2vw;
+  }
+}
+@media (max-height: 600px) {
+  .opening-title {
+    top: 20%;
+  }
+  .opening-title h1 {
+    font-size: min(7.3vw, 11vh);
+  }
+  .opening-title p,
+  .opening-meta {
+    display: none;
+  }
+  .opening-copy {
+    font-size: 14px;
+    bottom: 5%;
+  }
+  .opening-copy .text-link {
+    margin-top: 0.45rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero {
+    height: 100svh;
+  }
+  .stage {
+    position: relative;
+  }
+}

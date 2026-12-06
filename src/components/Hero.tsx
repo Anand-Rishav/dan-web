@@ -1,21 +1,30 @@
 "use client";
 
-import dynamic from 'next/dynamic';
-import { useEffect, useSyncExternalStore } from 'react';
-import { useLeadModals } from '@/components/LeadModalProvider';
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PLATFORM_LABELS } from "@/lib/platforms";
+import "./hero.css";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useLeadModals } from "@/components/LeadModalProvider";
 
-const ClientHero = dynamic(() => import('@/components/ClientHero'), { ssr: false });
+gsap.registerPlugin(ScrollTrigger);
+
+const ClientHero = dynamic(() => import("@/components/ClientHero"), {
+  ssr: false,
+});
 
 // The 3D hero pulls a ~240KB three.js bundle. It requires a capable device
 // (>=4 CPU cores). Desktops load it immediately; phones load it too but the
 // chunk isn't even requested until the page has gone idle, so first paint
 // and LCP never compete with it. Low-core devices never load it at all.
-const SMALL_SCREEN = '(max-width: 767px)';
+const SMALL_SCREEN = "(max-width: 767px)";
 
 function subscribeToScreen(cb: () => void) {
   const mq = window.matchMedia(SMALL_SCREEN);
-  mq.addEventListener('change', cb);
-  return () => mq.removeEventListener('change', cb);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
 }
 
 function getCoresCapable() {
@@ -33,13 +42,13 @@ const idle3D = {
   started: false,
   listeners: new Set<() => void>(),
   start() {
-    if (this.started || typeof window === 'undefined') return;
+    if (this.started || typeof window === "undefined") return;
     this.started = true;
     const done = () => {
       this.value = true;
       this.listeners.forEach((l) => l());
     };
-    if (typeof window.requestIdleCallback === 'function') {
+    if (typeof window.requestIdleCallback === "function") {
       window.requestIdleCallback(done, { timeout: 3000 });
     } else {
       window.setTimeout(done, 2000);
@@ -52,114 +61,223 @@ const idle3D = {
 };
 
 export default function Hero() {
-  const { openBrandModal, openCreatorModal } = useLeadModals();
-  const coresCapable = useSyncExternalStore(subscribeToScreen, getCoresCapable, () => false);
-  const isPhone = useSyncExternalStore(subscribeToScreen, getIsPhone, () => false);
-  const isIdle = useSyncExternalStore(idle3D.subscribe, () => idle3D.value, () => false);
+  const { openBrandModal } = useLeadModals();
+  const coresCapable = useSyncExternalStore(
+    subscribeToScreen,
+    getCoresCapable,
+    () => false,
+  );
+  const isPhone = useSyncExternalStore(
+    subscribeToScreen,
+    getIsPhone,
+    () => false,
+  );
+  const isIdle = useSyncExternalStore(
+    idle3D.subscribe,
+    () => idle3D.value,
+    () => false,
+  );
 
   useEffect(() => {
     idle3D.start();
   }, []);
-  const platformBadges = [
-    { platform: "YouTube", stat: "500M+ Views", icon: "▶", color: "hover:border-red-500/40" },
-    { platform: "Instagram", stat: "340M+ Reach", icon: "📷", color: "hover:border-pink-500/40" },
-    { platform: "X (Twitter)", stat: "160M+ Impr", icon: "𝕏", color: "hover:border-white/40" },
-    { platform: "LinkedIn", stat: "45M+ B2B", icon: "in", color: "hover:border-blue-500/40" },
-  ];
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const media = gsap.matchMedia();
+    media.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        // One unit is the entire sticky travel. Every layer seeks both ways.
+        const descent = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+          },
+        });
+        descent
+          .to(".opening-meta", { autoAlpha: 0, y: 12, duration: 0.13 }, 0)
+          .to(".opening-copy", { autoAlpha: 0, y: -40, duration: 0.18 }, 0.025)
+          .to(
+            ".opening-title",
+            { autoAlpha: 0, yPercent: -42, duration: 0.245 },
+            0.115,
+          )
+          .to(".summit", { yPercent: -6, scale: 1.05, duration: 1 }, 0)
+          .to(".high-mist", { yPercent: -35, scale: 1.18, duration: 1 }, 0)
+          .to(".blue-hour", { opacity: 1, duration: 0.74 }, 0.16)
+          .to(
+            ".foothill",
+            { yPercent: -60, opacity: 0.38, duration: 0.8 },
+            0.06,
+          )
+          .to(
+            ".village",
+            { yPercent: -65, duration: 0.86, ease: "power1.out" },
+            0.08,
+          )
+          .to(".village", { opacity: 1, duration: 0.22 }, 0.25)
+          .to(".veil", { opacity: 0.96, duration: 0.3 }, 0.08)
+          .to(
+            ".veil-west",
+            { xPercent: -62, duration: 0.52, ease: "sine.inOut" },
+            0.31,
+          )
+          .to(
+            ".veil-east",
+            { xPercent: 65, duration: 0.52, ease: "sine.inOut" },
+            0.31,
+          )
+          .to(".veil", { opacity: 0.14, duration: 0.4 }, 0.43)
+          .to(
+            ".lit-windows",
+            { opacity: 1, duration: 0.145, stagger: 0.065 },
+            0.41,
+          )
+          .to(
+            ".unlit",
+            { filter: "saturate(1) brightness(1)", duration: 0.18 },
+            0.79,
+          )
+          .to(".lamplight", { opacity: 1, duration: 0.3 }, 0.5)
+          .to(".spruces", { yPercent: -81, duration: 0.8 }, 0.2)
+          .to(".nightfall", { opacity: 1, duration: 0.4 }, 0.6)
+          .to(".night-caption", { autoAlpha: 1, y: 0, duration: 0.23 }, 0.67);
+      },
+      root,
+    );
+    return () => media.revert();
+  }, []);
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden flex flex-col justify-between" id="hero">
-      {/* 3D Canvas Background — capable devices; phones defer until idle */}
-      {coresCapable && (!isPhone || isIdle) && <ClientHero />}
-
-      {/* Atmospheric gradient overlay */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-background/40 via-background/20 to-background pointer-events-none" />
-
-      {/* Radial neon glow accents */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-500/10 rounded-full blur-[150px] pointer-events-none z-[1]" />
-      <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-secondary-500/10 rounded-full blur-[130px] pointer-events-none z-[1]" />
-
-      {/* Hero Content */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-32 pb-16 text-center">
-        <div className="max-w-4xl space-y-6">
-          {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse" />
-            <span className="text-xs font-mono font-medium tracking-widest uppercase text-gray-300">
-              Elite Influencer Marketing Agency
-            </span>
+    <section id="hero" ref={root} data-tone="night">
+      <div className="stage" data-ambient>
+        <div className="landscape" aria-hidden="true">
+          <div className="summit">
+            <Image
+              src="/alpine/alpenglow.webp"
+              alt=""
+              fill
+              preload
+              sizes="(max-width: 760px) 200vw, 100vw"
+            />
           </div>
-
-          {/* Punchy Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.08]">
-            Engineering Viral Cultural Moments &{" "}
-            <span className="bg-gradient-to-r from-primary-400 via-primary-300 to-secondary-400 bg-clip-text text-transparent">
-              High-ROI Creator Campaigns.
+          <div className="high-mist">
+            <Image
+              loading="eager"
+              src="/alpine/mist.webp"
+              alt=""
+              fill
+              sizes="110vw"
+            />
+          </div>
+          <div className="foothill">
+            <Image
+              loading="eager"
+              src="/alpine/mist.webp"
+              alt=""
+              fill
+              sizes="110vw"
+            />
+          </div>
+          {coresCapable && (!isPhone || isIdle) && <ClientHero />}
+          <div className="blue-hour" />
+          <div className="village">
+            <Image
+              className="unlit"
+              src="/alpine/lodge.webp"
+              alt=""
+              fill
+              sizes="(max-width: 760px) 200vw, 100vw"
+            />
+            {[
+              [53, 61],
+              [50, 53],
+              [61, 65],
+              [0, 50],
+              [65, 90],
+              [90, 100],
+            ].map(([l, r]) => (
+              <Image
+                key={l}
+                className="lit-windows"
+                src="/alpine/lodge.webp"
+                alt=""
+                fill
+                sizes="(max-width: 760px) 200vw, 100vw"
+                style={{
+                  maskImage:
+                    "linear-gradient(to right,transparent " +
+                    (l - 1) +
+                    "%,black " +
+                    l +
+                    "% " +
+                    r +
+                    "%,transparent " +
+                    (r + 1) +
+                    "%)",
+                }}
+              />
+            ))}
+            <div className="lamplight" />
+          </div>
+          {["west", "east"].map((side) => (
+            <div key={side} className={"veil veil-" + side}>
+              <Image
+                loading="eager"
+                src="/alpine/mist.webp"
+                alt=""
+                fill
+                sizes="110vw"
+              />
+            </div>
+          ))}
+          <div className="spruces">
+            <Image src="/alpine/spruce.webp" alt="" fill sizes="110vw" />
+          </div>
+          <div className="nightfall" />
+        </div>
+        <div className="opening-title">
+          <p className="micro">
+            DAN Services <span>·</span> Influencer marketing
+          </p>
+          <h1>
+            <span className="mask">
+              <span>Influence beyond</span>
+            </span>{" "}
+            <span className="mask">
+              <em>the ordinary.</em>
             </span>
           </h1>
-
-          {/* Subheadline */}
-          <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed font-normal">
-            We partner with hyper-scaling tech, gaming, SaaS, and direct-to-consumer brands to orchestrate high-converting creator campaigns that dominate cultural feeds and convert audiences into pipeline.
-          </p>
-
-          {/* Dynamic Platform Badges */}
-          <div className="flex flex-wrap justify-center items-center gap-2 pt-2">
-            {platformBadges.map((badge) => (
-              <div
-                key={badge.platform}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.02] border border-white/[0.06] backdrop-blur-md text-xs font-mono transition-all duration-300 ${badge.color}`}
-              >
-                <span className="text-primary-400 text-xs">{badge.icon}</span>
-                <span className="text-gray-300 font-medium">{badge.platform}</span>
-                <span className="text-gray-500">•</span>
-                <span className="text-emerald-400 font-semibold">{badge.stat}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* CTAs */}
-          <div className="flex flex-wrap justify-center gap-4 pt-4">
-            <button
-              type="button"
-              onClick={() => openBrandModal()}
-              className="inline-flex h-13 items-center justify-center px-8 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-400 hover:to-primary-500 text-gray-950 font-semibold rounded-xl transition-all duration-300 shadow-[0_0_30px_rgba(0,188,212,0.35)] hover:shadow-[0_0_45px_rgba(0,188,212,0.5)] hover:-translate-y-0.5 text-sm md:text-base"
-            >
-              Launch Campaign →
-            </button>
-            <button
-              type="button"
-              onClick={openCreatorModal}
-              className="inline-flex h-13 items-center justify-center px-8 border border-secondary-500/50 bg-secondary-500/5 text-secondary-300 hover:bg-secondary-500/15 hover:border-secondary-500 font-semibold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(156,39,176,0.15)] hover:-translate-y-0.5 text-sm md:text-base"
-            >
-              Join Creator Network
+        </div>
+        <div className="opening-copy">
+          <div>
+            <p>
+              We bring brands and creators together to tell stories that turn
+              attention into action.
+            </p>
+            <button className="text-link" onClick={() => openBrandModal()}>
+              Launch Campaign <span>→</span>
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Live Stats Ticker */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-14">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {[
-            { label: "Creator Payouts Delivered", value: "$45M+", change: "+140% YoY", color: "text-emerald-400" },
-            { label: "Total Impressions Generated", value: "1.2B+", change: "Across 5 Channels", color: "text-cyan-400" },
-            { label: "Campaign Client Retention", value: "98.4%", change: "Industry Benchmark", color: "text-primary-300" },
-            { label: "Verified Creator Fleet", value: "450+", change: "Vetted & Exclusive", color: "text-secondary-400" },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] backdrop-blur-xl text-center hover:border-white/[0.12] transition-all duration-300"
-            >
-              <p className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-mono tracking-tight">
-                {stat.value}
-              </p>
-              <p className="text-xs text-gray-400 font-medium mt-1">{stat.label}</p>
-              <span className={`inline-block mt-2 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/[0.03] ${stat.color}`}>
-                {stat.change}
-              </span>
-            </div>
-          ))}
+        <div className="opening-meta micro">
+          <div>
+            {PLATFORM_LABELS.map((name) => (
+              <span key={name}>{name}</span>
+            ))}
+          </div>
+          <span className="descend">Descend</span>
+        </div>
+        <div className="night-caption">
+          <p className="eyebrow">DAN Services</p>
+          <p>
+            Where brands meet
+            <br />
+            the voices that <em>move culture.</em>
+          </p>
         </div>
       </div>
     </section>

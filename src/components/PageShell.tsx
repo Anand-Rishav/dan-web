@@ -8,12 +8,15 @@ import CustomCursor from "@/components/CustomCursor";
 
 export default function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <LeadModalProvider>
-      <SmoothScroll />
-      <CustomCursor />
-      <Navbar />
-      {children}
-      <SiteFooter />
-    </LeadModalProvider>
+    // Headless UI makes this entire app root inert while a portal is open.
+    <div id="top">
+      <LeadModalProvider>
+        <SmoothScroll />
+        <CustomCursor />
+        <Navbar />
+        {children}
+        <SiteFooter />
+      </LeadModalProvider>
+    </div>
   );
 }

@@ -21,7 +21,7 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #050505 0%, #062a30 55%, #1b0a20 100%)",
+          background: "linear-gradient(135deg, #121c23 0%, #1c2a33 55%, #3d4e5a 100%)",
           color: "#f9fafb",
           fontFamily: "sans-serif",
         }}
@@ -44,9 +44,8 @@ export default async function OpengraphImage() {
         <div style={{ fontSize: 30, color: "#a1a1aa", textAlign: "center", maxWidth: 900, lineHeight: 1.35 }}>
           Engineering Viral Cultural Moments &amp; High-ROI Creator Campaigns
         </div>
-        <div style={{ display: "flex", gap: 24, marginTop: 40, color: "#4dd0e1", fontSize: 22 }}>
+        <div style={{ display: "flex", gap: 24, marginTop: 40, color: "#f4b488", fontSize: 22 }}>
           <span>YouTube</span>
-          <span>•</span>
           <span>•</span>
           <span>Instagram</span>
           <span>•</span>

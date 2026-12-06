@@ -24,6 +24,10 @@ export function scrollToSection(hash: string) {
   if (lenisInstance) {
     lenisInstance.scrollTo(el as HTMLElement, { offset: -64 });
   } else {
-    (el as HTMLElement).scrollIntoView({ behavior: "smooth" });
+    (el as HTMLElement).scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
   }
 }
