@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLeadModals } from "@/components/LeadModalProvider";
 import { scrollToSection, stopScroll, startScroll } from "@/lib/scrollControl";
 import { Wordmark } from "./Editorial";
+import { SoundToggle } from "./Sound";
 
 const links = [
   ["about", "About"],
@@ -95,6 +96,7 @@ export default function Navbar() {
       >
         {logo}
         <div className="nav-links micro">{items()}</div>
+        <SoundToggle />
         <button className="pill" onClick={() => openBrandModal()}>
           Launch Campaign
         </button>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SoundProvider } from "@/components/Sound";
 import "./globals.css";
 
 const body = localFont({
@@ -176,7 +177,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: extensionAttrScrubber }} />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+        <SoundProvider>{children}</SoundProvider>
       </body>
     </html>
   );

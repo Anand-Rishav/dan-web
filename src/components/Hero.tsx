@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PLATFORM_LABELS } from "@/lib/platforms";
+import { descentId, lightStagger, lightStart, lodgeWindows } from "@/lib/alpineTimeline";
 import "./hero.css";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useLeadModals } from "@/components/LeadModalProvider";
@@ -91,6 +92,7 @@ export default function Hero() {
         const descent = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
+            id: descentId,
             trigger: root.current,
             start: "top top",
             end: "bottom bottom",
@@ -134,8 +136,8 @@ export default function Hero() {
           .to(".veil", { opacity: 0.14, duration: 0.4 }, 0.43)
           .to(
             ".lit-windows",
-            { opacity: 1, duration: 0.145, stagger: 0.065 },
-            0.41,
+            { opacity: 1, duration: 0.145, stagger: lightStagger },
+            lightStart,
           )
           .to(".lamplight", { opacity: 1, duration: 0.3 }, 0.5)
           .to(".spruces", { yPercent: -81, duration: 0.8 }, 0.2)
@@ -191,14 +193,7 @@ export default function Hero() {
             />
             {/* Feather the light around the glass, leaving the forest in shadow.
                 Coordinates are percentages of the lodge artwork at every size. */}
-            {[
-              [56.9, 61, 5.7, 21],
-              [49.5, 63, 4.1, 13],
-              [64.3, 63, 4.1, 13],
-              [84.8, 62, 2.1, 6],
-              [92.7, 53, 2.3, 6],
-              [96.8, 62, 2.1, 6],
-            ].map(([x, y, rx, ry]) => (
+            {lodgeWindows.map(({ x, y, rx, ry }) => (
               <Image
                 key={x}
                 className="lit-windows"

@@ -38,13 +38,18 @@ Install the Playwright browsers once if needed.
 npx playwright install firefox chromium
 SCREENSHOT_DIR=/tmp/dan-firefox npm run test:e2e
 npm run test:motion
+npm run test:sound
 ```
 
-Both browser commands accept `BASE_URL`. The Firefox suite mocks both lead
+All browser commands accept `BASE_URL`. The Firefox suite mocks both lead
 forms. The Chromium test measures animation callbacks during a ten-second
 round trip through the hero, then checks offscreen suspension and reduced
 motion. It uses a 390 × 844 touch viewport by default. The mobile WebGL
 cloud layer is paced separately at approximately 30 fps.
+
+Sound starts off. The header toggle enables a locally generated Web Audio
+soundscape for the current visit. The sound test uses Chromium and Firefox to
+check audio output, forward and reverse cues, dialog silence and muting.
 
 ### Android device check
 

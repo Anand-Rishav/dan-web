@@ -228,6 +228,62 @@ h3 {
 .nav-links a:is(:hover, [aria-current])::after {
   transform: scaleX(1);
 }
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 9px;
+  min-height: 44px;
+  min-width: 44px;
+  white-space: nowrap;
+  letter-spacing: 0.11em;
+}
+.sound-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+.sound-bars i {
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.3s;
+}
+.sound-bars i:nth-child(even) {
+  height: 8px;
+}
+.sound-toggle[aria-pressed="true"] .sound-bars i {
+  height: 17px;
+  background: var(--peach);
+  animation: sound-wave 0.8s ease-in-out infinite alternate;
+}
+.masthead[data-light="true"] .sound-toggle[aria-pressed="true"] i {
+  background: #9c4621;
+}
+.sound-toggle[aria-pressed="true"] i:nth-child(2n) {
+  animation-delay: -0.65s;
+}
+.sound-toggle[aria-pressed="true"] i:nth-child(3n) {
+  animation-delay: -1.05s;
+}
+.sound-toggle[aria-pressed="true"] i:nth-child(4) {
+  animation-delay: -0.28s;
+}
+@keyframes sound-wave {
+  from { transform: scaleY(0.24); }
+  to { transform: scaleY(1); }
+}
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .masthead, .nav-links {
+    gap: 1.4vw;
+  }
+  .masthead .pill {
+    padding-inline: 13px;
+  }
+}
 .pill:hover {
   background: var(--snow);
   color: var(--night);
@@ -367,7 +423,7 @@ h3 {
   .hamburger {
     display: flex;
   }
-  .masthead .pill {
+  .masthead .sound-toggle {
     margin-left: auto;
   }
   .masthead {
