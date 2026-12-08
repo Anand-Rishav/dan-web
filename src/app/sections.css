@@ -759,7 +759,7 @@ footer {
   height: clamp(330px, 31vw, 660px);
   position: relative;
   isolation: isolate;
-  background: linear-gradient(#081119, #233344);
+  background: url("/alpine/stars.svg") repeat, linear-gradient(#081119, #233344);
   overflow: hidden;
 }
 .finale .backrange {

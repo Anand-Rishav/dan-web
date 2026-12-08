@@ -25,7 +25,7 @@
 }
 .summit img {
   animation: settle 2.3s ease-out both;
-  filter: saturate(0.72);
+  filter: saturate(0.56);
 }
 .landscape .summit {
   bottom: -9%;
@@ -48,9 +48,16 @@
   bottom: 0;
 }
 .blue-hour {
-  background: linear-gradient(#07162075, #0b2236a8 62%, #102131);
-  mix-blend-mode: multiply;
+  background: linear-gradient(
+    #0c171ef2, #10212ca6 34%, #172c3c94 48%, #8097a988 62%, #102131
+  );
   opacity: 0;
+}
+.landscape .stars {
+  bottom: 52%;
+  background: url("/alpine/stars.svg") repeat;
+  mask-image: linear-gradient(black 15%, transparent 96%);
+  opacity: 0.36;
 }
 .landscape .village {
   inset: 61% -2% auto;
@@ -64,7 +71,10 @@
   background: linear-gradient(transparent, #081526 17%);
 }
 .unlit {
-  filter: saturate(0) brightness(0.62);
+  filter: saturate(0.24) brightness(0.84);
+}
+.lit-windows {
+  filter: brightness(1.26);
 }
 .lit-windows,
 .lamplight,
@@ -84,7 +94,6 @@
 .landscape .veil {
   inset: 42% -14% -25%;
   opacity: 0.35;
-  filter: blur(8px);
 }
 .landscape .veil-east {
   left: 21%;
@@ -127,7 +136,6 @@
     repeat;
   background-size: 150px;
   opacity: 0.05;
-  mix-blend-mode: soft-light;
 }
 .landscape .nightfall {
   z-index: 2;
@@ -284,11 +292,11 @@
   .landscape .village {
     left: -74%;
     right: -42%;
-    height: 40%;
-    top: 66%;
+    height: 36%;
+    top: 61%;
   }
   .landscape .spruces {
-    height: 42%;
+    height: 51%;
     left: -2%;
     right: -2%;
   }

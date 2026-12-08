@@ -9,7 +9,7 @@ import { firefox } from "playwright";
 import fs from "node:fs";
 
 const BASE = process.env.BASE_URL || "http://localhost:3000";
-const SHOTS = process.cwd() + "/gui-test-screenshots";
+const SHOTS = process.env.SCREENSHOT_DIR || process.cwd() + "/gui-test-screenshots";
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const results = [];
@@ -207,6 +207,33 @@ check(
 await dlg7.getByRole("button", { name: "Done & Return to Site" }).click();
 await page.waitForTimeout(400);
 
+// Exercise the separate creator form without sending an application.
+const applications = [];
+await context.route("**/api/leads/creator", async (route) => {
+  applications.push(route.request().postDataJSON());
+  await route.fulfill({ status: 201, json: { success: true } });
+});
+await page.locator("footer").getByRole("button", { name: "Apply as Creator" }).click();
+const application = page.getByRole("dialog");
+await application.locator("#creator-name").fill("Sam Example");
+await application.locator("#creator-email").fill("sam@example.invalid");
+await application.getByRole("button", { name: /Continue to Channel Handles/ }).click();
+await application.locator("#creator-instagram").fill("@example");
+await application.locator("#creator-x").fill("@examplex");
+await application.getByRole("button", { name: /Audience & Media Kit/ }).click();
+await application.locator("#creator-niche").selectOption("Gaming & Esports");
+await application.getByRole("button", { name: "Submit Application" }).click();
+await application.getByText("Creator Application Submitted").waitFor();
+const submitted = applications[0];
+check(
+  "T7d creator submits once with the selected niche and social handles",
+  applications.length === 1 && submitted?.email === "sam@example.invalid" &&
+    submitted.niche === "Gaming & Esports" && submitted.socialLinks.instagram === "@example" &&
+    submitted.socialLinks.twitter === "@examplex" && !submitted.personalWebsiteUrl,
+);
+await application.getByRole("button", { name: "Done & Return to Site" }).click();
+await application.waitFor({ state: "hidden" });
+
 // T12 — marquee structure (flat 2x items, second half aria-hidden)
 const marquee = await page.evaluate(() => {
   const track = document.querySelector(".animate-marquee");
@@ -292,7 +319,7 @@ check(
 await shot(mp, "t11b_mobile_menu");
 
 // mobile modal spot check
-await mp.getByRole("button", { name: "Launch Campaign →", exact: true }).click();
+await mp.getByRole("dialog").getByRole("button", { name: "Launch Campaign", exact: true }).click();
 await mp.getByText("Agency Brand Strategy Intake").waitFor();
 const mOverflow = await mp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 check("T11c mobile modal opens without overflow", mOverflow <= 1, `overflow=${mOverflow}px`);

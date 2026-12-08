@@ -71,7 +71,7 @@ export default function Navbar() {
           }
         }}
       >
-        {mobile && <small>0{i + 1}</small>}
+        {mobile && <small aria-hidden="true">0{i + 1}</small>}
         {title}
       </a>
     ));
@@ -133,13 +133,12 @@ export default function Navbar() {
           <div className="menu-items">
             {items(true)}
             <button
-              aria-label="Launch Campaign →"
               onClick={() => {
                 setOpen(false);
                 openBrandModal();
               }}
             >
-              <small>07</small>Launch Campaign
+              <small aria-hidden="true">07</small>Launch Campaign
             </button>
           </div>
           <a href="mailto:info@danservices.in">info@danservices.in</a>

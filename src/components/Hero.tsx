@@ -108,6 +108,7 @@ export default function Hero() {
           .to(".summit", { yPercent: -6, scale: 1.05, duration: 1 }, 0)
           .to(".high-mist", { yPercent: -35, scale: 1.18, duration: 1 }, 0)
           .to(".blue-hour", { opacity: 1, duration: 0.74 }, 0.16)
+          .to(".stars", { opacity: 0.74, yPercent: -6, duration: 0.84 }, 0.1)
           .to(
             ".foothill",
             { yPercent: -60, opacity: 0.38, duration: 0.8 },
@@ -135,11 +136,6 @@ export default function Hero() {
             ".lit-windows",
             { opacity: 1, duration: 0.145, stagger: 0.065 },
             0.41,
-          )
-          .to(
-            ".unlit",
-            { filter: "saturate(1) brightness(1)", duration: 0.18 },
-            0.79,
           )
           .to(".lamplight", { opacity: 1, duration: 0.3 }, 0.5)
           .to(".spruces", { yPercent: -81, duration: 0.8 }, 0.2)
@@ -184,6 +180,7 @@ export default function Hero() {
           </div>
           {coresCapable && (!isPhone || isIdle) && <ClientHero />}
           <div className="blue-hour" />
+          <div className="stars" />
           <div className="village">
             <Image
               className="unlit"
@@ -192,32 +189,26 @@ export default function Hero() {
               fill
               sizes="(max-width: 760px) 200vw, 100vw"
             />
+            {/* Feather the light around the glass, leaving the forest in shadow.
+                Coordinates are percentages of the lodge artwork at every size. */}
             {[
-              [53, 61],
-              [50, 53],
-              [61, 65],
-              [0, 50],
-              [65, 90],
-              [90, 100],
-            ].map(([l, r]) => (
+              [56.9, 61, 5.7, 21],
+              [49.5, 63, 4.1, 13],
+              [64.3, 63, 4.1, 13],
+              [84.8, 62, 2.1, 6],
+              [92.7, 53, 2.3, 6],
+              [96.8, 62, 2.1, 6],
+            ].map(([x, y, rx, ry]) => (
               <Image
-                key={l}
+                key={x}
                 className="lit-windows"
                 src="/alpine/lodge.webp"
                 alt=""
                 fill
                 sizes="(max-width: 760px) 200vw, 100vw"
                 style={{
-                  maskImage:
-                    "linear-gradient(to right,transparent " +
-                    (l - 1) +
-                    "%,black " +
-                    l +
-                    "% " +
-                    r +
-                    "%,transparent " +
-                    (r + 1) +
-                    "%)",
+                  clipPath: `inset(${y - ry}% ${100 - x - rx}% ${100 - y - ry}% ${x - rx}%)`,
+                  maskImage: `radial-gradient(ellipse ${rx}% ${ry}% at ${x}% ${y}%, black 62%, transparent)`,
                 }}
               />
             ))}

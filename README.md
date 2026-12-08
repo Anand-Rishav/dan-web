@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DAN Services
 
-## Getting Started
+The marketing site uses the Next.js App Router. The homepage starts in
+`src/app/page.tsx`. Its alpine scroll sequence lives in `src/components/Hero.tsx`
+and `src/components/hero.css`. The optional WebGL cloud layer is in
+`src/components/ClientHero.tsx`.
 
-First, run the development server:
+## Local preview
 
-```bash
+Use Node.js 24, the version in `.nvmrc`. The Supabase client needs a native
+WebSocket, which Node.js 20 lacks by default. With nvm installed, run
+
+```sh
+nvm install
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). For a production preview, stop
+the development server and run `npm run build && npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run test:leads
+npm audit
+```
 
-## Learn More
+The lead tests run the actual brand and creator handlers with disposable
+credentials. They intercept database inserts, confirmation emails and Slack
+calls. They do not require a server or an environment file.
 
-To learn more about Next.js, take a look at the following resources:
+With a local preview running, run the browser checks in a second terminal.
+Install the Playwright browsers once if needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+npx playwright install firefox chromium
+SCREENSHOT_DIR=/tmp/dan-firefox npm run test:e2e
+npm run test:motion
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Both browser commands accept `BASE_URL`. The Firefox suite mocks both lead
+forms. The Chromium test measures animation callbacks during a ten-second
+round trip through the hero, then checks offscreen suspension and reduced
+motion. It uses a 390 × 844 touch viewport by default. The mobile WebGL
+cloud layer is paced separately at approximately 30 fps.
 
-## Deploy on Vercel
+### Android device check
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+For a connected Android device with USB debugging authorized and Chrome open,
+run these commands with the preview on port 3000. The script opens and closes
+a test tab in Chrome.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+adb reverse tcp:3000 tcp:3000
+adb forward tcp:9222 localabstract:chrome_devtools_remote
+CDP_URL=http://127.0.0.1:9222 npm run test:motion
+adb forward --remove tcp:9222
+adb reverse --remove tcp:3000
+```
+
+Animation callback intervals show browser scheduling. Use a device performance
+trace to investigate compositor or display frame drops.
