@@ -1,11 +1,11 @@
 import { Children, type ReactNode } from "react";
 import Image from "next/image";
 
-export function Wordmark() {
+export function Wordmark({ lightBackground = false }: { lightBackground?: boolean }) {
   return (
     <Image
       className="wordmark"
-      src="/brand/dan-logo-dark.png"
+      src={lightBackground ? "/brand/dan-logo.png" : "/brand/dan-logo-dark.png"}
       width={173}
       height={72}
       sizes="76px"

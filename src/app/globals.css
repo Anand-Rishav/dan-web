@@ -171,10 +171,8 @@ h3 {
   transform: translateX(5px);
 }
 .wordmark {
-  filter: brightness(0) invert(1);
   height: 31px;
   width: auto;
-  transition: filter 0.5s;
 }
 .masthead,
 .menu-top {
@@ -201,10 +199,6 @@ h3 {
 .masthead[data-light="true"] {
   color: var(--night);
   background: #eef2f4f5;
-}
-.masthead[data-light="true"] .wordmark {
-  filter: brightness(0) saturate(100%) invert(14%) sepia(8%) saturate(1418%)
-    hue-rotate(159deg);
 }
 .nav-links {
   margin-left: auto;

@@ -77,13 +77,13 @@ export default function Navbar() {
       </a>
     ));
   }
-  const logo = (
+  const homeLink = (lightBackground: boolean) => (
     <Link
       href="/"
       aria-label="DAN Services — home"
       onClick={() => setOpen(false)}
     >
-      <Wordmark />
+      <Wordmark lightBackground={lightBackground} />
     </Link>
   );
   return (
@@ -94,7 +94,7 @@ export default function Navbar() {
         data-light={section.light}
         aria-label="Main navigation"
       >
-        {logo}
+        {homeLink(section.light)}
         <div className="nav-links micro">{items()}</div>
         <SoundToggle />
         <button className="pill" onClick={() => openBrandModal()}>
@@ -122,7 +122,7 @@ export default function Navbar() {
         <DialogPanel>
           <DialogTitle className="sr-only">Navigation</DialogTitle>
           <div className="menu-top">
-            {logo}
+            {homeLink(false)}
             <button
               className="hamburger"
               aria-label="Close navigation"
